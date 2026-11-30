@@ -79,7 +79,7 @@ tr:hover td{background:#fafbfc;}
 .card-title{font-size:15px;font-weight:600;margin-bottom:2px;}
 .card-sub{font-size:12px;color:var(--text2);}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.dates-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.dates-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;}
 .li{background:var(--surface);border-radius:var(--r);padding:14px;margin-bottom:8px;box-shadow:var(--sh);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .15s;}
 .li:hover{box-shadow:var(--sh2);}
 .li.inactive{opacity:.55;border-style:dashed;}
@@ -321,7 +321,7 @@ function allAlerts(){
   for(var i=0;i<S.purifiers.length;i++){
     var p=S.purifiers[i];
     if(p.inactive)continue;
-    var checks=[[p.nf,'Troca de Refil'],[p.nm,'Manutencao'],[p.nmc,'Corretiva'],[p.nhg,'Higienizacao']];
+    var checks=[[p.nf,'Troca de Refil'],[p.nhg,'Higienizacao']];
     for(var j=0;j<checks.length;j++){
       var date=checks[j][0];var tipo=checks[j][1];
       if(date){var d=dDiff(date);if(d<=30)result.push({p:p,tipo:tipo,date:date,d:d});}
@@ -914,7 +914,7 @@ function vCD(){
   }else if(isMobile()){
     for(var i=0;i<ps.length;i++){
       var p=ps[i];
-      var dates=[p.nf,p.nm,p.nhg].filter(Boolean);
+      var dates=[p.nf,p.nhg].filter(Boolean);
       var dvals=dates.map(function(x){return dDiff(x);});
       var d=p.inactive?9999:(dvals.length?Math.min.apply(null,dvals):9999);
       var b=p.inactive?{t:'Inativo',c:'b-inactive'}:statusBadge(d);
@@ -929,10 +929,10 @@ function vCD(){
         +'</div></div>';
     }
   }else{
-    html+='<div class="tbl-wrap"><table><thead><tr><th>N</th><th>Marca/Modelo</th><th>Local</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Prox. Manut.</th><th>Higienizacao</th><th>Status</th><th>Acoes</th></tr></thead><tbody>';
+    html+='<div class="tbl-wrap"><table><thead><tr><th>N</th><th>Marca/Modelo</th><th>Local</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Higienizacao</th><th>Status</th><th>Acoes</th></tr></thead><tbody>';
     for(var i=0;i<ps.length;i++){
       var p=ps[i];
-      var dates=[p.nf,p.nm,p.nhg].filter(Boolean);
+      var dates=[p.nf,p.nhg].filter(Boolean);
       var dvals=dates.map(function(x){return dDiff(x);});
       var d=p.inactive?9999:(dvals.length?Math.min.apply(null,dvals):9999);
       var b=p.inactive?{t:'Inativo',c:'b-inactive'}:statusBadge(d);
@@ -943,7 +943,7 @@ function vCD(){
         +'<td>'+esc(p.loc||'-')+'</td>'
         +'<td style="color:var(--purple)">'+(p.rfm?esc(p.rfm):'-')+'</td>'
         +'<td style="font-size:12px">'+fmtDate(p.nf)+'</td>'
-        +'<td style="font-size:12px">'+fmtDate(p.nm)+'</td>'
+        
         +'<td style="font-size:12px">'+(p.nhg?fmtDate(p.nhg):'-')+'</td>'
         +'<td><span class="badge '+b.c+'">'+b.t+'</span></td>'
         +'<td><div class="actions-cell">'
@@ -973,7 +973,7 @@ function vPurifiers(){
     for(var i=0;i<fl.length;i++){
       var p=fl[i];
       var c=S.companies.filter(function(x){return x.id===p.cid;})[0];
-      var dates=[p.nf,p.nm,p.nhg].filter(Boolean);
+      var dates=[p.nf,p.nhg].filter(Boolean);
       var dvals=dates.map(function(x){return dDiff(x);});
       var d=p.inactive?9999:(dvals.length?Math.min.apply(null,dvals):9999);
       var b=p.inactive?{t:'Inativo',c:'b-inactive'}:statusBadge(d);
@@ -998,11 +998,11 @@ function vPurifiers(){
   html+='<div class="tbl-wrap">';
   if(fl.length===0){html+='<div class="empty">Nenhum purificador</div>';}
   else{
-    html+='<table><thead><tr><th>Empresa</th><th>N</th><th>Marca/Modelo</th><th>Local</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Prox. Manut.</th><th>Status</th><th>Acoes</th></tr></thead><tbody>';
+    html+='<table><thead><tr><th>Empresa</th><th>N</th><th>Marca/Modelo</th><th>Local</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Prox. Higienizacao</th><th>Status</th><th>Acoes</th></tr></thead><tbody>';
     for(var i=0;i<fl.length;i++){
       var p=fl[i];
       var c=S.companies.filter(function(x){return x.id===p.cid;})[0];
-      var dates=[p.nf,p.nm,p.nhg].filter(Boolean);
+      var dates=[p.nf,p.nhg].filter(Boolean);
       var dvals=dates.map(function(x){return dDiff(x);});
       var d=p.inactive?9999:(dvals.length?Math.min.apply(null,dvals):9999);
       var b=p.inactive?{t:'Inativo',c:'b-inactive'}:statusBadge(d);
@@ -1013,7 +1013,7 @@ function vPurifiers(){
         +'<td>'+esc(p.loc||'-')+'</td>'
         +'<td style="color:var(--purple)">'+(p.rfm?esc(p.rfm):'-')+'</td>'
         +'<td style="font-size:12px">'+fmtDate(p.nf)+'</td>'
-        +'<td style="font-size:12px">'+fmtDate(p.nm)+'</td>'
+        +'<td style="font-size:12px">'+(p.nhg?fmtDate(p.nhg):'-')+'</td>'
         +'<td><span class="badge '+b.c+'">'+b.t+'</span></td>'
         +'<td><div class="actions-cell">'
         +'<button class="ico-btn" onclick="openModal(\'pu\',{edit:S.purifiers.filter(function(x){return x.id===\''+p.id+'\'})[0]})">'+IC.edit+'</button>'
@@ -1062,8 +1062,6 @@ function vPD(){
   if(!p.inactive){
     html+='<div class="dates-grid">'
       +dBox(dDiff(p.nf),'Prox. Refil','🔄',p.nf)
-      +dBox(dDiff(p.nm),'Manutencao','🔧',p.nm)
-      +(p.nmc?dBox(dDiff(p.nmc),'Corretiva','🛠️',p.nmc):'<div class="date-box" style="background:#f3f4f6;color:var(--text3)"><div class="ico">🛠️</div><div class="lbl">Corretiva</div><div class="val">-</div></div>')
       +(p.nhg?dBox(dDiff(p.nhg),'Higienizacao','🫧',p.nhg):'<div class="date-box" style="background:#f3f4f6;color:var(--text3)"><div class="ico">🫧</div><div class="lbl">Higienizacao</div><div class="val">-</div></div>')
       +'</div>';
     html+='<button class="btn btn-green btn-full" onclick="openModal(\'ma\',{pid:\''+p.id+'\'})">'+IC.plus+' Registrar manutencao</button>';
@@ -1314,8 +1312,8 @@ function vReports(){
     return true;
   });
   var purs=(selId?S.purifiers.filter(function(p){return p.cid===selId;}):S.purifiers).filter(function(p){return!p.inactive;});
-  var venc=purs.filter(function(p){return[p.nf,p.nm,p.nhg].some(function(d){return d&&dDiff(d)<0;});}).length;
-  var prox=purs.filter(function(p){return[p.nf,p.nm,p.nhg].some(function(d){return d&&dDiff(d)>=0&&dDiff(d)<=30;});}).length;
+  var venc=purs.filter(function(p){return[p.nf,p.nhg].some(function(d){return d&&dDiff(d)<0;});}).length;
+  var prox=purs.filter(function(p){return[p.nf,p.nhg].some(function(d){return d&&dDiff(d)>=0&&dDiff(d)<=30;});}).length;
 
   var coOpts='<option value="">Todas as empresas</option>';
   for(var i=0;i<S.companies.length;i++)coOpts+='<option value="'+S.companies[i].id+'"'+(selId===S.companies[i].id?' selected':'')+'>'+esc(S.companies[i].name)+'</option>';
@@ -1342,17 +1340,17 @@ function vReports(){
     +'</div>';
 
   html+='<div class="tbl-wrap" style="margin-bottom:16px;"><div class="tbl-head"><span style="font-weight:600;font-size:13px;">Status dos Purificadores</span></div>'
-    +'<table><thead><tr><th>Empresa</th><th>Local</th><th>Modelo</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Prox. Manut.</th><th>Higienizacao</th><th>Status</th></tr></thead><tbody>';
+    +'<table><thead><tr><th>Empresa</th><th>Local</th><th>Modelo</th><th>Modelo Refil</th><th>Prox. Refil</th><th>Higienizacao</th><th>Status</th></tr></thead><tbody>';
   for(var i=0;i<purs.length;i++){
     var p=purs[i];
     var co=S.companies.filter(function(x){return x.id===p.cid;})[0];
-    var dates=[p.nf,p.nm,p.nhg].filter(Boolean);
+    var dates=[p.nf,p.nhg].filter(Boolean);
     var dvals=dates.map(function(x){return dDiff(x);});
     var d=dvals.length?Math.min.apply(null,dvals):9999;
     var b=statusBadge(d);
     html+='<tr><td>'+(co?esc(co.name):'')+'</td><td>'+esc(p.loc||'-')+'</td><td style="font-weight:500">'+esc(p.br||'')+' '+esc(p.mo||'')+'</td>'
       +'<td style="color:var(--purple)">'+(p.rfm?esc(p.rfm):'-')+'</td>'
-      +'<td style="font-size:12px">'+fmtDate(p.nf)+'</td><td style="font-size:12px">'+fmtDate(p.nm)+'</td>'
+      +'<td style="font-size:12px">'+fmtDate(p.nf)+'</td>'
       +'<td style="font-size:12px">'+(p.nhg?fmtDate(p.nhg):'-')+'</td>'
       +'<td><span class="badge '+b.c+'">'+b.t+'</span></td></tr>';
   }
@@ -2404,7 +2402,7 @@ function exportPDFInterno(){
     if(va!==vb)return va-vb;
     return(a.cn||'').localeCompare(b.cn||'');
   });
-  var venc=purs.filter(function(p){return[p.nf,p.nm,p.nhg].some(function(d){return d&&dDiff(d)<0;});}).length;
+  var venc=purs.filter(function(p){return[p.nf,p.nhg].some(function(d){return d&&dDiff(d)<0;});}).length;
   var mans=S.maintenances.filter(function(m){
     if(selId&&m.cid!==selId)return false;
     if(dtFrom&&m.date<dtFrom)return false;
